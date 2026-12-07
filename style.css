@@ -21,3 +21,12 @@
 @media print{.pagebody td.word-cell-selected,.pagebody th.word-cell-selected{background:transparent!important;box-shadow:none!important}}
 
 @media print{#grid td.merged{min-width:0!important;width:auto!important;height:auto!important}}
+
+/* Floating Word images. Position is in unzoomed page pixels. */
+.pagebody img {cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none}
+.pagebody img[data-wrap="front"] {position:absolute;z-index:5;max-width:100%;margin:0;display:block}
+.pagebody img[data-wrap="through"] {float:left;margin:0 10px 6px 0;max-width:95%;shape-outside:margin-box}
+.pagebody img[data-wrap="through"][data-side="right"] {float:right;margin:0 0 6px 10px}
+.pagebody img.picture-selected {outline:2px solid #527cb4;outline-offset:2px}
+.picture-drag-preview {position:fixed;pointer-events:none;z-index:9999;opacity:.72;outline:2px dashed #527cb4;object-fit:contain;box-shadow:0 4px 16px #29415d33}
+@media print {.pagebody img.picture-selected {outline:none!important}.picture-drag-preview {display:none!important}}

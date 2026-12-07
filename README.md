@@ -98,3 +98,12 @@ Saat mengubah source, ubah nilai CACHE di sw.js (misalnya `bunnyoffice-v2`) agar
 - Alignment vertikal disimpan dalam draft, backup JSON, XLSX dan DOCX, serta dipakai saat cetak.
 - Update dari v1.3: ganti app.js, icons.js, excel.js, word.js, io.js, sw.js dan README.md. Kunci localStorage tidak berubah. Backup terlebih dahulu.
 - Uji Chromium: rata atas/tengah/bawah pada merged cell Word dan Excel, blok banyak sel, undo/redo Excel, buka ulang draft (localStorage stub), validasi backup dan round-trip DOCX/XLSX. Alignment hasil ekspor bottom juga diverifikasi via python-docx dan openpyxl. PDF/printer fisik dan deployment live belum diuji.
+
+## Update v1.5 - Drag gambar dan text wrapping
+
+- Word: Insert > ikon gambar, pilih file, lebar, dan posisi. Default `In front of text` supaya bisa langsung drag. Klik gambar lalu tahan dan geser ke posisi yang diinginkan. Gambar inline yang di-drag otomatis menjadi front.
+- Klik dua kali gambar atau pilih ikon Layout / wrap gambar di tab Insert untuk mengubah lebar, mode `In line with text`, `Through / Wrap text`, atau `In front of text`. Through mengikuti sisi kiri/kanan dan paragraf terdekat dari tempat drop. Hapus gambar melalui ikon tempat sampah di Insert.
+- Front dapat digeser bebas di area halaman, termasuk melewati margin. Posisi disimpan dalam piksel halaman asli, tidak berubah akibat zoom. Through memakai float persegi kiri/kanan, bukan mesin wrapping bebas dua sisi atau kontur transparan seperti Microsoft Word.
+- Mode, lebar, posisi front dan sisi through dipertahankan dalam draft, backup JSON, serta ekspor/impor DOCX BunnyOffice (OOXML wp:anchor, wrapNone / wrapThrough). Dokumen Word pihak ketiga dengan posisi relatif lain, wrapping kompleks, atau layout berbeda mungkin disederhanakan. Gambar Excel masih berada di dalam sel; fitur drag ini khusus Word.
+- Uji Chromium: insert gambar dari file, drag saat zoom 60%, perubahan mode dan sisi, undo/redo, reopen draft (localStorage stub), backup, DOCX round-trip dan validasi XML anchor, serta render PDF via Chromium. Regression: drag sel Excel, fill/border, merge/unmerge dan vertical alignment Word/Excel, XLSX/DOCX round-trip, zoom 10%. Belum diuji di Microsoft Word asli, GitHub Pages live, HP atau printer fisik.
+- Update dari v1.4: ganti `app.js`, `icons.js`, `word.js`, `io.js`, `style.css`, `sw.js`, `README.md`. Kunci localStorage tetap sama. Backup dahulu dan refresh setelah deployment. Jika versi lama masih muncul, tutup semua tab BunnyOffice dan buka ulang. Jangan hapus site data karena draft disimpan di sana.
